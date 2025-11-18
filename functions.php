@@ -252,11 +252,13 @@ function kerikeri_content_nav( $nav_id ) {
 endif; // kerikeri_content_nav
 
 
- /*-----------------------------------------------------------------------------------*/
- /* Removes the default CSS style from the WP image gallery
- /*-----------------------------------------------------------------------------------*/
-add_filter('gallery_style', create_function('$a', 'return "
-<div class=\'gallery\'>";'));
+/*-----------------------------------------------------------------------------------*/
+/* Removes the default CSS style from the WP image gallery
+/*-----------------------------------------------------------------------------------*/
+function kerikeri_gallery_style( $gallery_style ) {
+	return "<div class='gallery'>";
+}
+add_filter( 'gallery_style', 'kerikeri_gallery_style' );
 
 
 /*-----------------------------------------------------------------------------------*/
