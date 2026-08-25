@@ -459,6 +459,7 @@ add_shortcode('link_format', 'kerikeri_link_format');
 	}
 
 	function widget($args, $instance) {
+		/* __php8_keys */ $instance = wp_parse_args( (array) $instance, array( 'title' => '', 'aboutimageurl' => '', 'abouttext' => '', 'sociallinkstitle' => '', 'twitter' => '', 'facebook' => '', 'googleplus' => '', 'flickr' => '', 'picasa' => '', 'fivehundredpx' => '', 'youtube' => '', 'vimeo' => '', 'dribbble' => '', 'ffffound' => '', 'pinterest' => '', 'zootool' => '', 'behance' => '', 'deviantart' => '', 'squidoo' => '', 'slideshare' => '', 'lastfm' => '', 'grooveshark' => '', 'soundcloud' => '', 'foursquare' => '', 'gowalla' => '', 'linkedin' => '', 'xing' => '', 'wordpress' => '', 'tumblr' => '', 'rss' => '', 'rsscomments' => '', 'target' => '' ) );
 		extract( $args );
 		$title = $instance['title'];
 		$aboutimageurl = $instance['aboutimageurl'];
@@ -711,6 +712,7 @@ add_shortcode('link_format', 'kerikeri_link_format');
 	 }
 
 	 function form($instance) {
+		/* __php8_keys */ $instance = wp_parse_args( (array) $instance, array( 'title' => '', 'aboutimageurl' => '', 'abouttext' => '', 'sociallinkstitle' => '', 'twitter' => '', 'facebook' => '', 'googleplus' => '', 'flickr' => '', 'picasa' => '', 'fivehundredpx' => '', 'youtube' => '', 'vimeo' => '', 'dribbble' => '', 'ffffound' => '', 'pinterest' => '', 'zootool' => '', 'behance' => '', 'deviantart' => '', 'squidoo' => '', 'slideshare' => '', 'lastfm' => '', 'grooveshark' => '', 'soundcloud' => '', 'foursquare' => '', 'gowalla' => '', 'linkedin' => '', 'xing' => '', 'wordpress' => '', 'tumblr' => '', 'rss' => '', 'rsscomments' => '', 'target' => '' ) );
 		$title = esc_attr($instance['title']);
 		$aboutimageurl = esc_attr($instance['aboutimageurl']);
 		$abouttext = esc_attr($instance['abouttext']);
@@ -926,6 +928,7 @@ class kerikeri_flickr extends WP_Widget {
 	}
 
 	function widget($args, $instance) {
+		/* __php8_keys */ $instance = wp_parse_args( (array) $instance, array( 'title' => '', 'id' => '', 'linktext' => '', 'linkurl' => '', 'number' => '', 'type' => '', 'sorting' => '' ) );
 		extract( $args );
 		$title = $instance['title'];
 		$id = $instance['id'];
@@ -953,6 +956,7 @@ class kerikeri_flickr extends WP_Widget {
 	 }
 
 	 function form($instance) {
+		/* __php8_keys */ $instance = wp_parse_args( (array) $instance, array( 'title' => '', 'id' => '', 'linktext' => '', 'linkurl' => '', 'number' => '', 'type' => '', 'sorting' => '' ) );
 		$title = esc_attr($instance['title']);
 		$id = esc_attr($instance['id']);
 		$linktext = esc_attr($instance['linktext']);
@@ -1025,6 +1029,7 @@ class kerikeri_video extends WP_Widget {
 	}
 
 	function widget($args, $instance) {
+		/* __php8_keys */ $instance = wp_parse_args( (array) $instance, array( 'title' => '', 'embedcode' => '' ) );
 		extract( $args );
 		$title = $instance['title'];
 		$embedcode = $instance['embedcode'];
@@ -1046,6 +1051,7 @@ class kerikeri_video extends WP_Widget {
 	 }
 
 	 function form($instance) {
+		/* __php8_keys */ $instance = wp_parse_args( (array) $instance, array( 'title' => '', 'embedcode' => '' ) );
 		$title = esc_attr($instance['title']);
 		$embedcode = esc_attr($instance['embedcode']);
 		?>
@@ -1065,3 +1071,14 @@ class kerikeri_video extends WP_Widget {
 }
 
 register_widget('kerikeri_video');
+
+/* __php8_option_defaults: never let the theme options be false or miss a key (PHP 8). */
+function kerikeri_php8_option_defaults( $options = array() ) {
+	$fallback = array_fill_keys( array( 'share-posts', 'share-pages', 'custom_footertext', 'share-singleposts', 'custom_favicon', 'custom_apple_icon', 'custom_logo', 'link_color', 'hover_color', 'topborder_color', 'widgetbackground_color' ), '' );
+	if ( function_exists( 'kerikeri_get_default_theme_options' ) ) {
+		$fallback = array_merge( $fallback, (array) kerikeri_get_default_theme_options() );
+	}
+	return wp_parse_args( is_array( $options ) ? $options : array(), $fallback );
+}
+add_filter( 'default_option_kerikeri_theme_options', 'kerikeri_php8_option_defaults' );
+add_filter( 'option_kerikeri_theme_options', 'kerikeri_php8_option_defaults' );
