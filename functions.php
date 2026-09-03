@@ -148,6 +148,7 @@ if ( ! function_exists( 'kerikeri_comment' ) ) :
 function kerikeri_comment( $comment, $args, $depth ) {
 	$GLOBALS['comment'] = $comment;
 	switch ( $comment->comment_type ) :
+		case 'comment' :
 		case '' :
 	?>
 
