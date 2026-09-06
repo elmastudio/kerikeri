@@ -4,6 +4,9 @@ For detailed Kerikeri theme documentationw (PDF & video tutorials in English and
 https://www.elmastudio.de/wordpress-themes/kerikeri/
 ---------------------------------------------------------------------------------------------------------------------------
 
+Updates:
+Install the Git Updater plugin (https://git-updater.com/) and WordPress will offer new versions of this theme as regular theme updates, straight from GitHub.
+
 Kerikeri Changelog:
 
 Version 1.0.5 (04/09/2026)
