@@ -231,7 +231,7 @@ function kerikeri_widgets_init() {
 	) );
 
 }
-add_action( 'init', 'kerikeri_widgets_init' );
+add_action( 'widgets_init', 'kerikeri_widgets_init' );
 
 
 if ( ! function_exists( 'kerikeri_content_nav' ) ) :
@@ -912,7 +912,6 @@ add_shortcode('link_format', 'kerikeri_link_format');
 	}
 }
 
-register_widget('kerikeri_about');
 
 
 /*-----------------------------------------------------------------------------------*/
@@ -1014,7 +1013,6 @@ class kerikeri_flickr extends WP_Widget {
 	}
 }
 
-register_widget('kerikeri_flickr');
 
 /*-----------------------------------------------------------------------------------*/
 /* Include a custom Video Widget
@@ -1071,7 +1069,6 @@ class kerikeri_video extends WP_Widget {
 	}
 }
 
-register_widget('kerikeri_video');
 
 /* __php8_option_defaults: never let the theme options be false or miss a key (PHP 8). */
 function kerikeri_php8_option_defaults( $options = array() ) {
@@ -1083,3 +1080,15 @@ function kerikeri_php8_option_defaults( $options = array() ) {
 }
 add_filter( 'default_option_kerikeri_theme_options', 'kerikeri_php8_option_defaults' );
 add_filter( 'option_kerikeri_theme_options', 'kerikeri_php8_option_defaults' );
+
+/**
+ * Registered on widgets_init, which is where WordPress asks for it. At file
+ * scope each widget's constructor translated its own name before init, which
+ * WordPress 6.7 reports on every request.
+ */
+function kerikeri_register_widgets() {
+	register_widget( 'kerikeri_about' );
+	register_widget( 'kerikeri_flickr' );
+	register_widget( 'kerikeri_video' );
+}
+add_action( 'widgets_init', 'kerikeri_register_widgets' );
